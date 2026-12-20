@@ -25,4 +25,11 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
     List<Ticket> findByPriorityOrderByCreatedAtDesc(Priority priority);
 
     List<Ticket> findByStatusAndPriorityOrderByCreatedAtDesc(TicketStatus status, Priority priority);
+
+    // Count queries for Admin dashboard statistics (fast SQL COUNT queries)
+    long countByStatus(TicketStatus status);
+
+    long countByPriority(Priority priority);
+
+    long countByAssignedToIsNull();
 }
