@@ -1,0 +1,15 @@
+# Maven build output
+target/
+
+# IntelliJ IDEA files
+.idea/
+*.iml
+
+# Environment files (may contain secrets/passwords)
+.env
+.env.*
+*.env
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
