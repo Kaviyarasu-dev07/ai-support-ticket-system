@@ -12,6 +12,7 @@ import com.ticketsystem.entity.TicketStatus;
 import com.ticketsystem.entity.User;
 import com.ticketsystem.exception.BadRequestException;
 import com.ticketsystem.exception.ResourceNotFoundException;
+import com.ticketsystem.repository.CommentRepository;
 import com.ticketsystem.repository.TicketRepository;
 import com.ticketsystem.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -29,6 +30,7 @@ import java.util.List;
 public class TicketService {
 
     private final TicketRepository ticketRepository;
+    private final CommentRepository commentRepository;
     private final UserRepository userRepository;
 
     @Transactional
@@ -134,6 +136,8 @@ public class TicketService {
     @Transactional
     public void deleteTicket(Long ticketId) {
         Ticket ticket = findTicketById(ticketId);
+        // Delete child comments first to satisfy the MySQL foreign key constraint
+        commentRepository.deleteByTicketId(ticketId);
         ticketRepository.delete(ticket);
     }
 
