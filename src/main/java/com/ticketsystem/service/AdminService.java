@@ -59,6 +59,8 @@ public class AdminService {
                 .resolvedTickets(ticketRepository.countByStatus(TicketStatus.RESOLVED))
                 .closedTickets(ticketRepository.countByStatus(TicketStatus.CLOSED))
                 .unassignedTickets(ticketRepository.countByAssignedToIsNull())
+                .lowPriorityTickets(ticketRepository.countByPriority(Priority.LOW))
+                .mediumPriorityTickets(ticketRepository.countByPriority(Priority.MEDIUM))
                 .highPriorityTickets(ticketRepository.countByPriority(Priority.HIGH))
                 .totalUsers(userRepository.count())
                 .totalAgents(userRepository.countByRole(Role.AGENT))

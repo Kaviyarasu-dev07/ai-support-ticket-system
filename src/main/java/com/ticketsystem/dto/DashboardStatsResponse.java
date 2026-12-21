@@ -23,6 +23,8 @@ public class DashboardStatsResponse {
     private long resolvedTickets;
     private long closedTickets;
     private long unassignedTickets;
+    private long lowPriorityTickets;
+    private long mediumPriorityTickets;
     private long highPriorityTickets;
 
     // User metrics
