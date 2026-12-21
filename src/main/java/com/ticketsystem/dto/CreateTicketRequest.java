@@ -2,7 +2,6 @@ package com.ticketsystem.dto;
 
 import com.ticketsystem.entity.Priority;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -12,6 +11,8 @@ import lombok.Setter;
 /**
  * Request body for creating a new support ticket.
  * Status is intentionally excluded — every new ticket always starts as OPEN.
+ * Category and priority are optional: if either is omitted, the AI suggestion
+ * service fills it in (falling back to GENERAL / MEDIUM if AI is unavailable).
  */
 @Getter
 @Setter
@@ -27,10 +28,10 @@ public class CreateTicketRequest {
     @Size(min = 5, max = 5000, message = "Description must be between 5 and 5000 characters")
     private String description;
 
-    @NotBlank(message = "Category is required")
+    // Optional — auto-filled by AI (or GENERAL) when missing or blank
     @Size(max = 50, message = "Category must be at most 50 characters")
     private String category;
 
-    @NotNull(message = "Priority is required (LOW, MEDIUM, or HIGH)")
+    // Optional — auto-filled by AI (or MEDIUM) when missing
     private Priority priority;
 }

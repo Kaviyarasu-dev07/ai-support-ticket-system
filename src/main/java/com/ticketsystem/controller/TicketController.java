@@ -47,13 +47,18 @@ public class TicketController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    // USER sees only their own tickets; AGENT/ADMIN see all (optional status & priority filters)
+    // USER sees only their own tickets; AGENT/ADMIN see all
+    // Optional filters: status, priority, category, keyword (searches title & description)
     @GetMapping
     public ResponseEntity<List<TicketResponse>> getTickets(
             @RequestParam(required = false) TicketStatus status,
             @RequestParam(required = false) Priority priority,
+            @RequestParam(required = false) String category,
+            @RequestParam(required = false) String keyword,
             Authentication authentication) {
-        return ResponseEntity.ok(ticketService.getTickets(authentication.getName(), status, priority));
+        return ResponseEntity.ok(
+                ticketService.getTickets(authentication.getName(), status, priority, category, keyword)
+        );
     }
 
     // USER can view only their own ticket; AGENT/ADMIN can view any ticket
