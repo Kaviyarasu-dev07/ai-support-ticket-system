@@ -1,6 +1,10 @@
 # Maven build output
 target/
 
+# Frontend build output & dependencies
+node_modules/
+dist/
+
 # IntelliJ IDEA files
 .idea/
 *.iml

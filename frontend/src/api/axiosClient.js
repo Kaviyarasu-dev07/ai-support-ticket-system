@@ -1,8 +1,9 @@
 import axios from "axios";
 
 // Single shared Axios instance used across the entire React app
+// Uses VITE_API_BASE_URL in production (set in Vercel), or localhost:8080 locally
 const axiosClient = axios.create({
-  baseURL: "http://localhost:8080",
+  baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:8080",
   headers: {
     "Content-Type": "application/json",
   },
